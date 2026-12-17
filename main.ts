@@ -154,6 +154,8 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
       if (c.complete || c.entered) continue;
       if (slot - c.createdSlot > MAX_ENTRY_AGE_SLOTS) continue;
       if (c.firstSlotRealSol < MIN_FIRST_SLOT_RQ_SOL) continue;
+      // A curve already at completion reserves has no headroom left to follow.
+      if (c.realSol > 86) continue;
       const capSol = Number(state.maxBuyLamports(mint)) / 1e9;
       const amountSol = Math.min(capSol * 0.98, Math.max(0, freeCashSol - 0.01));
       if (amountSol < 0.01) continue;
